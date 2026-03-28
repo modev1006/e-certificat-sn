@@ -1,0 +1,169 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: May 05, 2024 at 07:12 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `obdcmsdb`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbladmin`
+--
+
+CREATE TABLE `tbladmin` (
+  `ID` int(10) NOT NULL,
+  `AdminName` varchar(200) DEFAULT NULL,
+  `UserName` varchar(120) DEFAULT NULL,
+  `MobileNumber` bigint(10) DEFAULT NULL,
+  `Email` varchar(120) DEFAULT NULL,
+  `Password` varchar(200) DEFAULT NULL,
+  `AdminRegdate` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tblapplication`
+--
+
+CREATE TABLE `tblapplication` (
+  `ID` int(10) NOT NULL,
+  `UserID` int(5) NOT NULL,
+  `ApplicationID` varchar(200) DEFAULT NULL,
+  `DateofBirth` varchar(200) DEFAULT NULL,
+  `Gender` varchar(50) DEFAULT NULL,
+  `FullName` varchar(200) DEFAULT NULL,
+  `PlaceofBirth` varchar(200) DEFAULT NULL,
+  `NameofFather` varchar(200) DEFAULT NULL,
+  `NameOfMother` varchar(120) DEFAULT NULL,
+  `PermanentAdd` mediumtext DEFAULT NULL,
+  `PostalAdd` mediumtext DEFAULT NULL,
+  `MobileNumber` bigint(10) DEFAULT NULL,
+  `Email` varchar(200) DEFAULT NULL,
+  `Dateofapply` timestamp NULL DEFAULT current_timestamp(),
+  `Remark` varchar(200) DEFAULT NULL,
+  `Status` varchar(50) DEFAULT NULL,
+  `UpdationDate` timestamp NULL DEFAULT NULL ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbldeathcertificate`
+--
+
+CREATE TABLE `tbldeathcertificate` (
+  `id` int(11) NOT NULL,
+  `registrationNumber` varchar(125) NOT NULL,
+  `userId` int(8) NOT NULL,
+  `deceasedFullName` varchar(255) NOT NULL,
+  `dnameofFMH` varchar(255) NOT NULL,
+  `dgender` varchar(255) NOT NULL,
+  `dAge` int(4) NOT NULL,
+  `dMaritialStatus` varchar(255) NOT NULL,
+  `dateofDeath` date DEFAULT NULL,
+  `timeofDeath` time DEFAULT NULL,
+  `placeofDeath` varchar(255) DEFAULT NULL,
+  `dpAddress` mediumtext DEFAULT NULL,
+  `causeofDeath` mediumtext DEFAULT NULL,
+  `regDate` timestamp NULL DEFAULT current_timestamp(),
+  `status` varchar(150) DEFAULT NULL,
+  `adminRemark` mediumtext DEFAULT NULL,
+  `updationDate` timestamp NULL DEFAULT NULL ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbluser`
+--
+
+CREATE TABLE `tbluser` (
+  `ID` int(10) NOT NULL,
+  `FirstName` varchar(200) DEFAULT NULL,
+  `LastName` varchar(200) DEFAULT NULL,
+  `MobileNumber` bigint(10) DEFAULT NULL,
+  `Address` mediumtext DEFAULT NULL,
+  `Password` varchar(200) NOT NULL,
+  `RegDate` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `tbladmin`
+--
+ALTER TABLE `tbladmin`
+  ADD PRIMARY KEY (`ID`);
+
+--
+-- Indexes for table `tblapplication`
+--
+ALTER TABLE `tblapplication`
+  ADD PRIMARY KEY (`ID`);
+
+--
+-- Indexes for table `tbldeathcertificate`
+--
+ALTER TABLE `tbldeathcertificate`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbluser`
+--
+ALTER TABLE `tbluser`
+  ADD PRIMARY KEY (`ID`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `tbladmin`
+--
+ALTER TABLE `tbladmin`
+  MODIFY `ID` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `tblapplication`
+--
+ALTER TABLE `tblapplication`
+  MODIFY `ID` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT for table `tbldeathcertificate`
+--
+ALTER TABLE `tbldeathcertificate`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `tbluser`
+--
+ALTER TABLE `tbluser`
+  MODIFY `ID` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

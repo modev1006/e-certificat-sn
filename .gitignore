@@ -1,0 +1,17 @@
+# Identifiants de configuration (NE PAS committer)
+**/includes/dbconnection.php
+
+# Vidéo de présentation (trop lourde pour GitHub)
+Presentation/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+*.log
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
